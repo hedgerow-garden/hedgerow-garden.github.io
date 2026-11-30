@@ -61,10 +61,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # github.com answers automated requests for file pages (/blob/) from
+      # runners with 503s now and then, so those links are checked through
+      # raw.githubusercontent.com instead: the same file, so a moved or deleted
+      # one still fails.
       - name: Every link resolves
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          args: --no-progress --max-retries 3 index.html README.md
+          args: >-
+            --no-progress --max-retries 3
+            --remap 'https://github\.com/([^/]+)/([^/]+)/blob/(.+) https://raw.githubusercontent.com/$1/$2/$3'
+            index.html README.md
           token: ${{ secrets.GITHUB_TOKEN }}
 
   workflows:
