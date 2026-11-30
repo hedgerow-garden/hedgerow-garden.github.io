@@ -1,0 +1,16 @@
+{
+  "name": "hedgerow-site",
+  "private": true,
+  "description": "Hedgerow's website, served by GitHub Pages",
+  "type": "module",
+  "scripts": {
+    "check": "prettier --check . && html-validate index.html && node scripts/check-install.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "html-validate": "11.21.1",
+    "prettier": "3.10.1"
+  }
+}

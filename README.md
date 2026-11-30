@@ -14,3 +14,27 @@ dependencies. GitHub Pages serves `main` as it is (`.nojekyll` turns off Jekyll)
   app (`apps/web/src/assets/`, CC0).
 
 To preview, open `index.html` in a browser.
+
+## Checks
+
+CI (`.github/workflows/ci.yml`) runs on every pull request, on pushes to
+`main`, and weekly, so a change in the app shows up here even when this
+repository is quiet:
+
+- **check:** Prettier, html-validate, and `scripts/check-install.mjs`, which
+  fails when the install commands differ from the app README's.
+- **page:** Playwright at desktop and phone widths. axe finds no WCAG 2.2 AA
+  violations, every image loads, nothing scrolls sideways, and the
+  Content-Security-Policy blocks nothing the page uses.
+- **links:** every link in the page and this README resolves (lychee).
+- **workflows:** actionlint and zizmor, as in the app.
+
+Locally: `npm ci`, then `npm run check` and `npm test` (after
+`npx playwright install chromium`).
+
+## Keeping it current
+
+The app's Prepare release pull request asks whether this page still matches:
+install steps, features, and screenshots. To refresh the screenshots, run the
+app's screenshot script (`apps/web-e2e/screenshots/`) and copy them into
+`assets/`.
