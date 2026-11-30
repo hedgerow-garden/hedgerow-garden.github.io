@@ -3,6 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Pages cannot set headers, so the policy is here. The page loads nothing
+         from other origins; its styles are inline. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
     <title>Hedgerow: garden planner guided by extension research</title>
     <meta
       name="description"
@@ -15,19 +21,13 @@
     <meta name="theme-color" content="#2f5d3a" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hedgerow" />
-    <meta
-      property="og:title"
-      content="Hedgerow: garden planner guided by extension research"
-    />
+    <meta property="og:title" content="Hedgerow: garden planner guided by extension research" />
     <meta
       property="og:description"
       content="Plan your beds, know when to sow, and keep up with the garden, with advice from extension research. Free, self-hosted, for the whole household."
     />
     <meta property="og:url" content="https://hedgerow-garden.github.io/" />
-    <meta
-      property="og:image"
-      content="https://hedgerow-garden.github.io/assets/social.png"
-    />
+    <meta property="og:image" content="https://hedgerow-garden.github.io/assets/social.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -42,11 +42,9 @@
         --paper: #ffffff;
         --muted: #4d5a4f;
         --line: rgba(47, 93, 58, 0.15);
-        --shadow:
-          0 1px 3px rgba(47, 93, 58, 0.18), 0 4px 12px rgba(31, 42, 31, 0.16);
-        --serif:
-          "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
-        --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        --shadow: 0 1px 3px rgba(47, 93, 58, 0.18), 0 4px 12px rgba(31, 42, 31, 0.16);
+        --serif: 'Iowan Old Style', Palatino, 'Palatino Linotype', Georgia, serif;
+        --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
       }
       * {
         box-sizing: border-box;
@@ -61,8 +59,7 @@
       }
       html {
         min-height: 100%;
-        background: var(--cream)
-          linear-gradient(180deg, var(--cream) 0%, #d5e0d4 100%) no-repeat;
+        background: var(--cream) linear-gradient(180deg, var(--cream) 0%, #d5e0d4 100%) no-repeat;
       }
       body {
         margin: 0;
@@ -277,7 +274,10 @@
         color: var(--cream);
         padding: 16px;
         border-radius: 8px;
-        overflow-x: auto;
+        /* Wrap long commands instead of scrolling: a scrolling block cannot
+           be scrolled from the keyboard. Copying still gives one line. */
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
         font-family: var(--mono);
         font-size: 0.9rem;
         line-height: 1.5;
@@ -373,21 +373,17 @@
           <p class="eyebrow">Free, self-hosted garden planner</p>
           <h1>Garden planner guided by extension research</h1>
           <p class="lede">
-            Plan your beds, know when to sow, and keep up with the garden all
-            year. Hedgerow's advice comes from university extension services and
-            published research, and every value names its source.
+            Plan your beds, know when to sow, and keep up with the garden all year. Hedgerow's
+            advice comes from university extension services and published research, and every value
+            names its source.
           </p>
           <div class="actions">
             <a class="button primary" href="#install">Install with Docker</a>
-            <a
-              class="button secondary"
-              href="https://github.com/hedgerow-garden/hedgerow"
+            <a class="button secondary" href="https://github.com/hedgerow-garden/hedgerow"
               >View on GitHub</a
             >
           </div>
-          <p class="meta">
-            For households. Runs on your own machine. AGPL-3.0, early (0.x).
-          </p>
+          <p class="meta">For households. Runs on your own machine. AGPL-3.0, early (0.x).</p>
         </div>
         <figure>
           <img
@@ -398,8 +394,7 @@
             alt="Hedgerow's Today page: a frost warning for Tuesday naming the plantings to cover, then today's tasks, such as fertilizing the carrots and scouting the herb bed for Japanese beetle."
           />
           <figcaption>
-            Today: what needs doing in the garden, with frost and heat warnings
-            for your address.
+            Today: what needs doing in the garden, with frost and heat warnings for your address.
           </figcaption>
         </figure>
       </div>
@@ -409,23 +404,19 @@
           <div>
             <h2>Advice you can check</h2>
             <p>
-              Sowing windows, spacing, soil temperatures, companion pairs, and
-              pest advice come from university extension services and other
-              published research. Every value in the plant dataset names where
-              it came from, so you can read the source yourself.
+              Sowing windows, spacing, soil temperatures, companion pairs, and pest advice come from
+              university extension services and other published research. Every value in the plant
+              dataset names where it came from, so you can read the source yourself.
             </p>
             <ul class="checks">
-              <li>
-                Sowing and transplant windows worked out from your frost dates.
-              </li>
+              <li>Sowing and transplant windows worked out from your frost dates.</li>
               <li>Companion pairs with the evidence for each, not folklore.</li>
               <li>Organic options first wherever advice names a product.</li>
             </ul>
             <p>
               The dataset is its own open project,
-              <a href="https://github.com/hedgerow-garden/hedgerow-data"
-                >hedgerow-data</a
-              >, in the public domain (CC0).
+              <a href="https://github.com/hedgerow-garden/hedgerow-data">hedgerow-data</a>, in the
+              public domain (CC0).
             </p>
           </div>
           <figure>
@@ -437,9 +428,7 @@
               alt="The plant page for Tomato: zones, sun, water, days to maturity, soil temperature to sow, soil pH, crop coefficients, growth stages, and spacing, above a When to sow timeline for the property."
               loading="lazy"
             />
-            <figcaption>
-              A plant's page: growing data, and when to sow at your property.
-            </figcaption>
+            <figcaption>A plant's page: growing data, and when to sow at your property.</figcaption>
           </figure>
         </div>
       </section>
@@ -447,9 +436,7 @@
       <section id="features">
         <div class="wrap">
           <h2>Plan, grow, and keep up</h2>
-          <p class="lede">
-            One record of your garden that carries from season to season.
-          </p>
+          <p class="lede">One record of your garden that carries from season to season.</p>
           <div class="split" style="margin-top: 32px">
             <figure>
               <img
@@ -460,23 +447,20 @@
                 alt="The planting calendar: for each crop on the plan, dates to start indoors, sow, transplant, and harvest, such as Tomato (Cherry) indoors Feb 18 to Mar 4 and transplant Apr 22 to May 6."
                 loading="lazy"
               />
-              <figcaption>
-                The planting calendar for this season's crops.
-              </figcaption>
+              <figcaption>The planting calendar for this season's crops.</figcaption>
             </figure>
             <div>
               <h3>Know when to sow</h3>
               <p>
-                Pick the crops you want and Hedgerow lays out when to start them
-                indoors, sow, transplant, and harvest, for your frost dates.
-                Plan next season while this one grows.
+                Pick the crops you want and Hedgerow lays out when to start them indoors, sow,
+                transplant, and harvest, for your frost dates. Plan next season while this one
+                grows.
               </p>
               <h3>Lay out the garden</h3>
               <p>
-                Draw beds to scale on a map of your property: vegetable gardens,
-                fruit gardens with trees, canes, and vines, and greenhouse seed
-                trays. Spacing and what each area can hold are checked as you
-                place plants.
+                Draw beds to scale on a map of your property: vegetable gardens, fruit gardens with
+                trees, canes, and vines, and greenhouse seed trays. Spacing and what each area can
+                hold are checked as you place plants.
               </p>
             </div>
           </div>
@@ -490,22 +474,19 @@
                 alt="A property's Tasks page, grouped by bed: a weekly Scout task for Japanese beetle with a Not a problem here button, and fertilize, water, and harvest tasks for the basil, tomato, and sweet pepper."
                 loading="lazy"
               />
-              <figcaption>
-                Tasks for each bed, including a weekly pest scout.
-              </figcaption>
+              <figcaption>Tasks for each bed, including a weekly pest scout.</figcaption>
             </figure>
             <div>
               <h3>Keep up</h3>
               <p>
-                Watering tasks follow the weather and each crop's needs.
-                Feeding, harvest, and a weekly scout for the pests and diseases
-                of what you grow come up when they are due, by email or push
-                notification if you like.
+                Watering tasks follow the weather and each crop's needs. Feeding, harvest, and a
+                weekly scout for the pests and diseases of what you grow come up when they are due,
+                by email or push notification if you like.
               </p>
               <h3>Remember what happened</h3>
               <p>
-                Planted dates, harvests, and soil tests stay with each bed, so
-                next year's plan starts from what you know.
+                Planted dates, harvests, and soil tests stay with each bed, so next year's plan
+                starts from what you know.
               </p>
             </div>
           </div>
@@ -516,16 +497,13 @@
             </div>
             <div class="card">
               <h3>Works offline</h3>
-              <p>
-                Install it on a phone or tablet; it keeps working out in the
-                yard.
-              </p>
+              <p>Install it on a phone or tablet; it keeps working out in the yard.</p>
             </div>
             <div class="card">
               <h3>Yours to run</h3>
               <p>
-                Three containers on a laptop, home server, NAS, or Raspberry Pi.
-                Your data stays with you.
+                Three containers on a laptop, home server, NAS, or Raspberry Pi. Your data stays
+                with you.
               </p>
             </div>
           </div>
@@ -537,9 +515,9 @@
           <h2>Install with Docker</h2>
           <p>
             You need
-            <a href="https://docs.docker.com/get-docker/">Docker</a> with
-            Compose v2 and about 1 GB of disk. Images are published for 64-bit
-            Intel/AMD and ARM, including Apple Silicon and Raspberry Pi 4/5.
+            <a href="https://docs.docker.com/get-docker/">Docker</a> with Compose v2 and about 1 GB
+            of disk. Images are published for 64-bit Intel/AMD and ARM, including Apple Silicon and
+            Raspberry Pi 4/5.
           </p>
           <ol class="steps">
             <li>
@@ -560,15 +538,14 @@ EOF</code></pre>
               <pre><code>docker compose up -d</code></pre>
             </li>
             <li>
-              Open <strong>http://127.0.0.1:8080</strong>, choose
-              <strong>Need an account?</strong>, and add your first property.
+              Open <strong>http://127.0.0.1:8080</strong>, choose <strong>Need an account?</strong>,
+              and add your first property.
             </li>
           </ol>
           <p class="note">
-            By default Hedgerow only listens on the machine it runs on. To reach
-            it from other devices or put it behind HTTPS, see the
-            <a
-              href="https://github.com/hedgerow-garden/hedgerow/blob/main/docs/deploy.md"
+            By default Hedgerow only listens on the machine it runs on. To reach it from other
+            devices or put it behind HTTPS, see the
+            <a href="https://github.com/hedgerow-garden/hedgerow/blob/main/docs/deploy.md"
               >deployment guide</a
             >. Back up before upgrading: it is early software.
           </p>
@@ -579,16 +556,14 @@ EOF</code></pre>
         <div class="wrap">
           <h2>Help it grow</h2>
           <p class="lede">
-            Hedgerow is free software, built in the open. There's room for
-            gardeners and developers.
+            Hedgerow is free software, built in the open. There's room for gardeners and developers.
           </p>
           <div class="cards">
             <div class="card">
               <h3>Add plant data</h3>
               <p>
                 No code needed: each crop is one YAML file with its sources.
-                <a
-                  href="https://github.com/hedgerow-garden/hedgerow-data/blob/main/CONTRIBUTING.md"
+                <a href="https://github.com/hedgerow-garden/hedgerow-data/blob/main/CONTRIBUTING.md"
                   >Contribute to the dataset</a
                 >.
               </p>
@@ -597,13 +572,11 @@ EOF</code></pre>
               <h3>Work on the app</h3>
               <p>
                 Angular, NestJS, and PostgreSQL in one TypeScript repository.
-                <a
-                  href="https://github.com/hedgerow-garden/hedgerow/blob/main/CONTRIBUTING.md"
+                <a href="https://github.com/hedgerow-garden/hedgerow/blob/main/CONTRIBUTING.md"
                   >Read CONTRIBUTING</a
                 >
                 and the
-                <a
-                  href="https://github.com/hedgerow-garden/hedgerow/blob/main/docs/roadmap.md"
+                <a href="https://github.com/hedgerow-garden/hedgerow/blob/main/docs/roadmap.md"
                   >roadmap</a
                 >.
               </p>
@@ -612,13 +585,8 @@ EOF</code></pre>
               <h3>Ask or suggest</h3>
               <p>
                 Questions and ideas go in
-                <a
-                  href="https://github.com/hedgerow-garden/hedgerow/discussions"
-                  >Discussions</a
-                >; bugs in
-                <a href="https://github.com/hedgerow-garden/hedgerow/issues"
-                  >issues</a
-                >.
+                <a href="https://github.com/hedgerow-garden/hedgerow/discussions">Discussions</a>;
+                bugs in <a href="https://github.com/hedgerow-garden/hedgerow/issues">issues</a>.
               </p>
             </div>
           </div>
@@ -630,18 +598,13 @@ EOF</code></pre>
       <div class="wrap">
         <p>
           Hedgerow is free software under the
-          <a
-            href="https://github.com/hedgerow-garden/hedgerow/blob/main/LICENSE"
-            >AGPL-3.0</a
-          >. The plant data is CC0.
+          <a href="https://github.com/hedgerow-garden/hedgerow/blob/main/LICENSE">AGPL-3.0</a>. The
+          plant data is CC0.
         </p>
         <p>
-          <a href="https://github.com/hedgerow-garden"
-            >github.com/hedgerow-garden</a
-          >
+          <a href="https://github.com/hedgerow-garden">github.com/hedgerow-garden</a>
           ·
-          <a
-            href="https://github.com/hedgerow-garden/.github/blob/main/CODE_OF_CONDUCT.md"
+          <a href="https://github.com/hedgerow-garden/.github/blob/main/CODE_OF_CONDUCT.md"
             >Code of conduct</a
           >
         </p>
