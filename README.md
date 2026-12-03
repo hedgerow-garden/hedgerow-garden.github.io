@@ -26,6 +26,9 @@ repository is quiet:
 - **page:** Playwright at desktop and phone widths. axe finds no WCAG 2.2 AA
   violations, every image loads, nothing scrolls sideways, and the
   Content-Security-Policy blocks nothing the page uses.
+- **dependencies:** Dependency Review fails on a new package with a known
+  high or critical vulnerability or a malware advisory, and the lockfile check
+  keeps every package on the npm registry with a sha512 hash.
 - **links:** every link in the page and this README resolves (lychee).
 - **workflows:** actionlint and zizmor, as in the app.
 
