@@ -4,7 +4,7 @@
   "description": "Hedgerow's website, served by GitHub Pages",
   "type": "module",
   "scripts": {
-    "check": "prettier --check . && html-validate index.html && node scripts/check-install.mjs",
+    "check": "prettier --check . && html-validate index.html && node scripts/check-install.mjs && node scripts/check-lockfile.mjs",
     "test": "playwright test"
   },
   "devDependencies": {
